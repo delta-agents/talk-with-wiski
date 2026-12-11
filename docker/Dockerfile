@@ -1,11 +1,9 @@
-FROM ubuntu:22.04
+ARG PIXI_VERSION=0.86.0
+FROM ghcr.io/prefix-dev/pixi:${PIXI_VERSION}-jammy
 
-# Install dependencies
-RUN apt-get update && apt-get install -y curl
-
-# Install Pixi
-RUN curl -fsSL https://pixi.sh/install.sh | bash
-ENV PATH="/root/.pixi/bin:$PATH"
+# Install curl (needed for HEALTHCHECK)
+RUN apt-get update && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/*
 
 # Set working directory
 WORKDIR /app
